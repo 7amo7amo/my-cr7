@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بوابة التحويل إلى خمسات</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background-color: #16213e;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #0f3460;
+            width: 90%;
+            max-width: 400px;
+        }
+        .timer {
+            font-size: 60px;
+            font-weight: bold;
+            color: #4ade80;
+            margin: 20px 0;
+        }
+        .btn {
+            display: none; /* مخفي في البداية */
+            background-color: #4ade80;
+            color: #1a1a2e;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .ads {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #555;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>نظام التحويل الآمن</h2>
+        <p>يتم الآن فحص رابط "خمسات" وتجهيزه لك..</p>
+        
+        <div id="countdown" class="timer">10</div>
+
+        <a id="linkBtn" href="https://khamsat.com/" class="btn">انتقل إلى خمسات الآن 🚀</a>
+
+        <div class="ads">مساحة إعلانية - ستظهر إعلاناتك هنا</div>
+    </div>
+
+    <script>
+        let count = 10;
+        const countdownEl = document.getElementById('countdown');
+        const linkBtn = document.getElementById('linkBtn');
+
+        const timer = setInterval(() => {
+            count--;
+            countdownEl.textContent = count;
+            if (count <= 0) {
+                clearInterval(timer);
+                countdownEl.style.display = 'none';
+                linkBtn.style.display = 'block';
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
